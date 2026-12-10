@@ -1,7 +1,7 @@
 funciones= [
-    {"nombre": "Aventura", "precio": 16000, "sillas": list(range(1,13))},
-    {"nombre": "Comedia", "precio": 14000, "sillas": list(range(1,13))},
-    {"nombre": "Misterio", "precio": 18000, "sillas": list(range(1,13))},
+    {"nombre": "Aventura:", "precio:": 16000, "sillas": list(range(1,13))},
+    {"nombre": "Comedia:", "precio:": 14000, "sillas": list(range(1,13))},
+    {"nombre": "Misterio:", "precio:": 18000, "sillas": list(range(1,13))},
 ]
 
 compras = []
@@ -137,11 +137,51 @@ def modificar_cliente(comprar):
             print("Nombre anterior:", compra["cliente"])
             nuevo_nombre = input("Ingrese el nuevo nombre del cliente:")
             compra["cliente"] = nuevo_nombre
-            print("Nombre actualizado", compra["cliente"])
+            print("Nombre actualizado: ", compra["cliente"])
             print("compra actualizada con exito")
 
             return
     print("Compra no encontrada")
+
+def cancelar_compra(funciones, compras):
+
+    numero = int(input("Ingrese el numero de la funcion que compro para cancelar: "))
+
+    for compra in compras:
+
+        if compra["numero"] == numero:
+            if compra["estado"] == "cancelada":
+                print("La compra ya fue cancelada")
+                return
+            print("estado anterior:", compra["estado"])
+            for funcion in funciones:
+                if funcion["nombre"] == compra["funcion"]:
+                    for silla in compra["sillas"]:
+                        funcion["sillas"].append(silla)
+            compra["estado"] = "cancelada"
+
+            print("Estado actual:", compra["estado"])
+            print("Compra cancelada exitosamente")
+            print("Sillas liberadas:", compra["sillas"])
+
+            return            
+    print("compra no encontrada")
+
+def resumen_por_funcion(funciones, compras):
+    for funcion in funciones:
+
+        entradas = 0
+        ingresos = 0
+
+        for compra in compras:
+            if compra["funcion"] == funcion["nombre"] and compra["estado"] == "vigente":
+
+                entradas = entradas + compra["cantidad"]
+                ingresos = ingresos + compra["total"]
+        print("\nfuncion:", funcion["nombre"])
+        print("Entradas vigentes", entradas)
+        print("Sillas disponibles", len(funcion["sillas"]))
+        print("Recaudo vigente", ingresos)
 
 opcion = ""
 
@@ -162,6 +202,12 @@ while opcion != "8":
 
     elif opcion == "5":
         modificar_cliente(compras)
+
+    elif opcion == "6":
+        cancelar_compra(funciones, compras)
+
+    elif opcion == "7":
+        resumen_por_funcion(funciones, compras)
 
     elif opcion == "8":
         print("Gracias por vistarnos")
