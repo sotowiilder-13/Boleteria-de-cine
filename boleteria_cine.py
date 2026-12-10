@@ -8,7 +8,7 @@ compras = []
 
 def mostrar_funciones(funciones):
     for funcion in funciones:
-        print("\npelicula", funcion["nombre"])
+        print("\nFuncion", funcion["nombre"])
         print("precio", funcion["precio"])
         print("sillas disponibles", funcion["sillas"])
 
@@ -51,7 +51,7 @@ def registrar_compra(funciones, comprar):
 
             while len(sillas) < cantidad:
 
-                silla = int(input("Ingrese las sillas que desea: "))
+                silla = int(input("Ingrese las sillas que desea 1 por 1: "))
                 if silla in funcion["sillas"] and silla not in sillas:
                     sillas.append(silla)
 
@@ -78,7 +78,71 @@ def registrar_compra(funciones, comprar):
                 "total": total,
                 "estado": "vigente"
             }
-        
+
+            compras.append(compra)
+
+            print("Compra registrada exitosamente")
+            print("Numnmero de compra", compra["numero"])
+            print("Pago total:", total)
+
+            return
+
+    print("Funcion no encontrada")
+
+def consultar_compra(compras):
+
+    if len(compras) == 0:
+        print("No hay comprar registradas")
+        return
+
+    for compra in compras:
+        print("\nNumero de compra:", compra["numero"])
+        print("cliente:", compra["cliente"])
+        print("funcion:", compra["funcion"])
+        print("cantidad:", compra["cantidad"])
+        print("sillas:", compra["sillas"])
+        print("cargo adiicional:", compra["cargo"])
+        print("total:", compra["total"])
+        print("estado:", compra["estado"])
+
+def buscar_cliente(compras):
+
+    nombre = input("Ingrese el nombre del cliente: ")
+
+    encontrado = False
+
+    for compra in compras:
+        if compra["cliente"].lower() == nombre.lower():
+
+            print("\nNumero de compra:", compra["numero"])
+            print("Cliente:", compra["cliente"])
+            print("Funcion:", compra["funcion"])
+            print("Cantidad:", compra["cantidad"])
+            print("Sillas:", compra["sillas"])
+            print("Total:", compra["total"])
+            print("Estado:", compra["estado"])
+
+            encontrado = True
+
+    if encontrado == False:
+        print("Cliente no encontrado")
+
+def modificar_cliente(comprar):
+
+    numero = int(input("Ingrese el numero de funcion para modificar compra:"))
+
+    for compra in compras:
+        if compra["numero"] == numero:
+
+            print("Nombre anterior:", compra["cliente"])
+            nuevo_nombre = input("Ingrese el nuevo nombre del cliente:")
+            compra["cliente"] = nuevo_nombre
+            print("Nombre actualizado", compra["cliente"])
+            print("compra actualizada con exito")
+
+            return
+    print("Compra no encontrada")
+
 opcion = ""
 
 while opcion != "8":
@@ -86,6 +150,18 @@ while opcion != "8":
 
     if opcion == "1":
         mostrar_funciones(funciones)
+
+    elif opcion == "2":
+        registrar_compra(funciones, compras)
+
+    elif opcion == "3":
+        consultar_compra(compras)
+
+    elif opcion == "4":
+        buscar_cliente(compras)
+
+    elif opcion == "5":
+        modificar_cliente(compras)
 
     elif opcion == "8":
         print("Gracias por vistarnos")
